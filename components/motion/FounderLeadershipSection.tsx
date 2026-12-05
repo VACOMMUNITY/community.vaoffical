@@ -25,7 +25,7 @@ const LEADERSHIP_RESPONSIBILITIES = [
 
 export default function FounderLeadershipSection() {
   return (
-    <section id="leadership" className="relative py-16 sm:py-24 bg-white border-b border-brand-border">
+    <section id="about" className="relative py-16 sm:py-24 bg-white border-b border-brand-border">
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Mobile Section Header Tag */}

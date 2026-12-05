@@ -3,11 +3,11 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight, LogIn, Instagram, Youtube, ShieldCheck } from "lucide-react";
 
 const NAV_SCENES = [
-  { label: "ABOUT", href: "/#community-story" },
-  { label: "LEADERSHIP", href: "/#leadership" },
+  { label: "ABOUT", href: "/about" },
   { label: "ACTIVITIES", href: "/#activities" },
   { label: "EVENTS", href: "/events" },
   { label: "COMMUNITY", href: "/#join" },
@@ -16,6 +16,7 @@ const NAV_SCENES = [
 ];
 
 export default function CinematicNavbar() {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -58,15 +59,24 @@ export default function CinematicNavbar() {
 
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/80 border border-brand-border backdrop-blur-sm shadow-xs">
-            {NAV_SCENES.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className="px-3 py-1.5 text-[11px] font-mono font-bold tracking-wider uppercase text-brand-dark/80 hover:text-brand-dark hover:bg-black/5 rounded-full transition-colors"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {NAV_SCENES.map((item) => {
+              const isActive =
+                !item.href.startsWith("/#") &&
+                (pathname === item.href || pathname?.startsWith(`${item.href}/`));
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className={`px-3 py-1.5 text-[11px] font-mono font-bold tracking-wider uppercase rounded-full transition-colors ${
+                    isActive
+                      ? "bg-brand-dark text-white shadow-xs"
+                      : "text-brand-dark/80 hover:text-brand-dark hover:bg-black/5"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Action CTAs */}
@@ -152,17 +162,26 @@ export default function CinematicNavbar() {
       {mobileMenuOpen && (
         <div className="lg:hidden fixed inset-x-0 top-[60px] bg-brand-bg/98 backdrop-blur-xl border-b border-brand-border p-6 shadow-xl animate-in slide-in-from-top-2 duration-200">
           <nav className="flex flex-col space-y-3 font-mono text-xs font-bold uppercase">
-            {NAV_SCENES.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-2.5 px-3 rounded-lg text-brand-dark hover:bg-black/5 flex justify-between items-center"
-              >
-                <span>{item.label}</span>
-                <span className="text-brand-grey">#</span>
-              </Link>
-            ))}
+            {NAV_SCENES.map((item) => {
+              const isActive =
+                !item.href.startsWith("/#") &&
+                (pathname === item.href || pathname?.startsWith(`${item.href}/`));
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`py-2.5 px-3 rounded-lg flex justify-between items-center transition-colors ${
+                    isActive
+                      ? "bg-brand-dark text-white"
+                      : "text-brand-dark hover:bg-black/5"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <span className={isActive ? "text-white/70" : "text-brand-grey"}>#</span>
+                </Link>
+              );
+            })}
             <div className="pt-4 border-t border-brand-border space-y-2">
               <a
                 href="https://www.instagram.com/community.va/"

@@ -50,7 +50,7 @@ export default function Footer() {
             <ul className="space-y-2.5 font-body text-xs sm:text-sm text-white/80">
               {[
                 { name: "Home", href: "/#home" },
-                { name: "Leadership (Founder & CEO)", href: "/#leadership" },
+                { name: "About (Founder & CEO)", href: "/about" },
                 { name: "Activity Areas", href: "/#activities" },
                 { name: "Events & Pass Verification", href: "/events" },
                 { name: "Institutional Deck", href: "/institutional-deck" },
